@@ -1,0 +1,494 @@
+{
+	"info": {
+		"_postman_id": "voice-assistant-collection",
+		"name": "Voice Assistant API",
+		"description": "Complete API collection for the AI Voice-Activated Personal Assistant.\n\nBuilt with FastAPI, MongoDB, Speech Recognition, and External APIs.\n\n**Setup:**\n1. Start the server: `python run.py`\n2. Base URL: `http://localhost:8000`\n3. Import this collection into Postman\n4. Run requests in order\n\n**API Documentation:** http://localhost:8000/docs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "default"
+		},
+		{
+			"key": "reminder_id",
+			"value": "",
+			"type": "default"
+		}
+	],
+	"item": [
+		{
+			"name": "System",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": ["{{base_url}}"],
+							"path": ["health"]
+						},
+						"description": "Check if the API server is running and healthy."
+					},
+					"response": []
+				},
+				{
+					"name": "API Documentation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/docs",
+							"host": ["{{base_url}}"],
+							"path": ["docs"]
+						},
+						"description": "Open the interactive Swagger API documentation."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Assistant",
+			"item": [
+				{
+					"name": "Voice Command — Greeting",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"command\": \"Hello! What can you do?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/voice-command",
+							"host": ["{{base_url}}"],
+							"path": ["voice-command"]
+						},
+						"description": "Send a greeting command to the assistant."
+					},
+					"response": []
+				},
+				{
+					"name": "Voice Command — Weather",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"command\": \"What's the weather in Mumbai?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/voice-command",
+							"host": ["{{base_url}}"],
+							"path": ["voice-command"]
+						},
+						"description": "Ask the assistant about weather using natural language."
+					},
+					"response": []
+				},
+				{
+					"name": "Voice Command — News",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"command\": \"Read the latest technology news\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/voice-command",
+							"host": ["{{base_url}}"],
+							"path": ["voice-command"]
+						},
+						"description": "Ask the assistant to read news headlines."
+					},
+					"response": []
+				},
+				{
+					"name": "Voice Command — Set Reminder",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"command\": \"Set a reminder to submit my internship project tomorrow at 10 AM\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/voice-command",
+							"host": ["{{base_url}}"],
+							"path": ["voice-command"]
+						},
+						"description": "Create a reminder using natural language."
+					},
+					"response": []
+				},
+				{
+					"name": "Voice Command — Show Reminders",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"command\": \"Show my reminders\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/voice-command",
+							"host": ["{{base_url}}"],
+							"path": ["voice-command"]
+						},
+						"description": "List all active reminders via voice command."
+					},
+					"response": []
+				},
+				{
+					"name": "Voice Command — Time",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"command\": \"What time is it?\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/voice-command",
+							"host": ["{{base_url}}"],
+							"path": ["voice-command"]
+						},
+						"description": "Ask the assistant for the current time."
+					},
+					"response": []
+				},
+				{
+					"name": "Voice Command — Help",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"command\": \"help\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/voice-command",
+							"host": ["{{base_url}}"],
+							"path": ["voice-command"]
+						},
+						"description": "Ask the assistant what it can do."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reminders",
+			"item": [
+				{
+					"name": "Create Reminder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('reminder_id', jsonData.id);",
+									"    pm.test('Reminder created successfully', function() {",
+									"        pm.expect(jsonData.title).to.eql('Submit internship project');",
+									"        pm.expect(jsonData.status).to.eql('active');",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Submit internship project\",\n    \"date\": \"2026-07-01\",\n    \"time\": \"10:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/reminders",
+							"host": ["{{base_url}}"],
+							"path": ["reminders"]
+						},
+						"description": "Create a new reminder. The reminder ID is automatically saved for use in subsequent requests."
+					},
+					"response": []
+				},
+				{
+					"name": "List All Reminders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reminders",
+							"host": ["{{base_url}}"],
+							"path": ["reminders"]
+						},
+						"description": "Retrieve all reminders from the database."
+					},
+					"response": []
+				},
+				{
+					"name": "List Active Reminders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reminders?status=active",
+							"host": ["{{base_url}}"],
+							"path": ["reminders"],
+							"query": [
+								{
+									"key": "status",
+									"value": "active"
+								}
+							]
+						},
+						"description": "Retrieve only active reminders."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reminder by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reminders/{{reminder_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["reminders", "{{reminder_id}}"]
+						},
+						"description": "Retrieve a specific reminder by its ID. Uses the ID saved from the Create Reminder request."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Reminder",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/reminders/{{reminder_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["reminders", "{{reminder_id}}"]
+						},
+						"description": "Delete a reminder by ID. Uses the ID saved from the Create Reminder request."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Weather",
+			"item": [
+				{
+					"name": "Weather — Mumbai",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/weather/Mumbai",
+							"host": ["{{base_url}}"],
+							"path": ["weather", "Mumbai"]
+						},
+						"description": "Get current weather for Mumbai."
+					},
+					"response": []
+				},
+				{
+					"name": "Weather — Delhi",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/weather/Delhi",
+							"host": ["{{base_url}}"],
+							"path": ["weather", "Delhi"]
+						},
+						"description": "Get current weather for Delhi."
+					},
+					"response": []
+				},
+				{
+					"name": "Weather — Pune",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/weather/Pune",
+							"host": ["{{base_url}}"],
+							"path": ["weather", "Pune"]
+						},
+						"description": "Get current weather for Pune."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "News",
+			"item": [
+				{
+					"name": "Top Headlines — General",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/news",
+							"host": ["{{base_url}}"],
+							"path": ["news"]
+						},
+						"description": "Get top general news headlines from India."
+					},
+					"response": []
+				},
+				{
+					"name": "Headlines — Technology",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/news?category=technology",
+							"host": ["{{base_url}}"],
+							"path": ["news"],
+							"query": [
+								{
+									"key": "category",
+									"value": "technology"
+								}
+							]
+						},
+						"description": "Get top technology news headlines."
+					},
+					"response": []
+				},
+				{
+					"name": "Headlines — Business",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/news?category=business",
+							"host": ["{{base_url}}"],
+							"path": ["news"],
+							"query": [
+								{
+									"key": "category",
+									"value": "business"
+								}
+							]
+						},
+						"description": "Get top business news headlines."
+					},
+					"response": []
+				},
+				{
+					"name": "Headlines — Sports",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/news?category=sports",
+							"host": ["{{base_url}}"],
+							"path": ["news"],
+							"query": [
+								{
+									"key": "category",
+									"value": "sports"
+								}
+							]
+						},
+						"description": "Get top sports news headlines."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Conversation History",
+			"item": [
+				{
+					"name": "Get Conversation History",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/history",
+							"host": ["{{base_url}}"],
+							"path": ["history"]
+						},
+						"description": "Retrieve all conversation history between the user and the assistant."
+					},
+					"response": []
+				},
+				{
+					"name": "Get History (Limited)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/history?limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["history"],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Retrieve the 10 most recent conversations."
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
